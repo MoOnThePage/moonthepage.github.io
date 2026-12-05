@@ -74,3 +74,15 @@ if (EFFECTS.reveal && 'IntersectionObserver' in window) {
   addEventListener('resize', resize);
   resize(); tick();
 })();
+
+/* ---------------------------------------------------------------------
+   3) FOOTER YEAR – updates automatically every year.
+   --------------------------------------------------------------------- */
+(function () {
+  const START_YEAR = 2026;                       // year the site was first published
+  const now = new Date().getFullYear();          // current year from the visitor's clock
+  const el = document.getElementById('year');
+  if (!el) return;
+  // Shows "2026" in 2026, then "2026–2027", "2026–2028", and so on
+  el.textContent = now > START_YEAR ? START_YEAR + '–' + now : START_YEAR;
+})();
