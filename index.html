@@ -13,185 +13,206 @@
 
 <body>
 
-    <!-- Falling-dot background. Remove this line (or set particles:false in script.js) to disable. -->
-    <canvas id="particles" aria-hidden="true"></canvas>
+<!-- Falling-dot background. Remove this line (or set particles:false in script.js) to disable. -->
+<canvas id="particles" aria-hidden="true"></canvas>
 
-    <!-- SVG icon sprite (reused with <use href="#icon-name">). Paths are the original ones. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="i-right" viewBox="0 0 40 40">
-            <path
-                d="M34.1,19.9c0,0.3-0.1,0.3-0.1,0.4L21.3,33.1c-0.1,0.1-0.1,0.1-0.4,0.1c-0.3,0-0.3-0.1-0.4-0.1L19,31.6 c-0.1-0.1-0.1-0.1-0.1-0.4s0.1-0.3,0.1-0.4l9.2-9.2H5.8c-0.1,0-0.2,0-0.2,0c0,0,0,0,0,0c-0.1-0.1-0.1-0.2-0.1-0.4v-2.5 c0-0.2,0.1-0.4,0.1-0.5c0,0,0.1,0,0.2,0h22.4L19,9c-0.1-0.1-0.1-0.1-0.1-0.4c0-0.3,0.1-0.3,0.1-0.4l1.5-1.5c0.1-0.1,0.1-0.1,0.4-0.1 c0.3,0,0.3,0.1,0.4,0.1L34,19.5C34,19.6,34.1,19.6,34.1,19.9z" />
-        </symbol>
-        <symbol id="i-down" viewBox="0 0 40 40">
-            <path
-                d="M19.8,34.2c-0.3,0-0.3-0.1-0.4-0.1L6.6,21.4c-0.1-0.1-0.1-0.1-0.1-0.4c0-0.3,0.1-0.3,0.1-0.4l1.5-1.5 C8.2,19.1,8.2,19,8.5,19s0.3,0.1,0.4,0.1l9.2,9.2V5.9c0-0.1,0-0.2,0-0.2c0,0,0,0,0,0c0.1-0.1,0.2-0.1,0.4-0.1H21 c0.2,0,0.4,0.1,0.5,0.1c0,0,0,0.1,0,0.2v22.4l9.2-9.2c0.1-0.1,0.1-0.1,0.4-0.1c0.3,0,0.3,0.1,0.4,0.1l1.5,1.5 c0.1,0.1,0.1,0.1,0.1,0.4c0,0.3-0.1,0.3-0.1,0.4L20.2,34.1C20.1,34.1,20.1,34.2,19.8,34.2z" />
-        </symbol>
-        <symbol id="i-twitter" viewBox="0 0 40 40">
-            <path
-                d="M36.3,10.2c-1,1.3-2.1,2.5-3.4,3.5c0,0.2,0,0.4,0,1c0,1.7-0.2,3.6-0.9,5.3c-0.6,1.7-1.2,3.5-2.4,5.1 c-1.1,1.5-2.3,3.1-3.7,4.3c-1.4,1.2-3.3,2.3-5.3,3c-2.1,0.8-4.2,1.2-6.6,1.2c-3.6,0-7-1-10.2-3c0.4,0,1.1,0.1,1.5,0.1 c3.1,0,5.9-1,8.2-2.9c-1.4,0-2.7-0.4-3.8-1.3c-1.2-1-1.9-2-2.2-3.3c0.4,0.1,1,0.1,1.2,0.1c0.6,0,1.2-0.1,1.7-0.2 c-1.4-0.3-2.7-1.1-3.7-2.3s-1.4-2.6-1.4-4.2v-0.1c1,0.6,2,0.9,3,0.9c-1-0.6-1.5-1.3-2.2-2.4c-0.6-1-0.9-2.1-0.9-3.3s0.3-2.3,1-3.4 c1.5,2.1,3.6,3.6,6,4.9s4.9,2,7.6,2.1c-0.1-0.6-0.1-1.1-0.1-1.4c0-1.8,0.8-3.5,2-4.7c1.2-1.2,2.9-2,4.7-2c2,0,3.6,0.8,4.8,2.1 c1.4-0.3,2.9-0.9,4.2-1.5c-0.4,1.5-1.4,2.7-2.9,3.6C33.8,11.2,35.1,10.9,36.3,10.2L36.3,10.2z" />
-        </symbol>
-        <symbol id="i-ph" viewBox="0 0 40 40">
-            <path
-                d="M23.6,5.1L23.6,5.1H9.2v29.7h5.9v-8.9h8.4c5.7,0,10.4-4.7,10.4-10.4S29.3,5.1,23.6,5.1L23.6,5.1z M23.6,20L23.6,20h-8.4 v-8.9h8.4c2.5,0,4.5,2,4.5,4.5S26,20,23.6,20z" />
-        </symbol>
-        <symbol id="i-github" viewBox="0 0 40 40">
-            <path
-                d="M36,20.3c0,3.5-1,6.6-3.1,9.4c-2,2.8-4.7,4.7-7.9,5.8c-0.4,0.1-0.6,0-0.8-0.1c-0.2-0.2-0.3-0.4-0.3-0.6v-4.4 c0-1.3-0.4-2.3-1.1-3c0.8-0.1,1.5-0.2,2.1-0.4c0.6-0.2,1.3-0.4,2-0.8c0.7-0.4,1.2-0.8,1.7-1.4c0.5-0.5,0.8-1.3,1.1-2.2 s0.4-2,0.4-3.1c0-1.7-0.5-3.1-1.6-4.3c0.5-1.3,0.5-2.7-0.2-4.2c-0.4-0.1-1,0-1.7,0.2c-0.7,0.3-1.4,0.6-1.9,0.9L24,12.5 c-1.3-0.4-2.6-0.5-4-0.5s-2.7,0.2-4,0.5c-0.2-0.2-0.5-0.3-0.9-0.6c-0.4-0.2-0.9-0.5-1.7-0.8c-0.8-0.3-1.4-0.4-1.8-0.3 c-0.6,1.6-0.7,3-0.1,4.2c-1.1,1.2-1.6,2.6-1.6,4.3c0,1.2,0.1,2.2,0.4,3.1s0.6,1.6,1.1,2.2s1,1,1.7,1.4c0.7,0.4,1.3,0.6,2,0.8 c0.6,0.2,1.3,0.3,2.1,0.4c-0.6,0.5-0.9,1.2-1,2.1c-0.3,0.1-0.6,0.2-0.9,0.3c-0.3,0.1-0.7,0.1-1.2,0.1c-0.5,0-0.9-0.1-1.4-0.4 c-0.5-0.3-0.8-0.7-1.2-1.3c-0.3-0.4-0.6-0.8-1-1.1c-0.4-0.3-0.8-0.4-1-0.5L9,26.5c-0.3,0-0.5,0-0.6,0.1c-0.1,0.1-0.1,0.1-0.1,0.2 c0,0.1,0.1,0.2,0.2,0.3c0.1,0.1,0.2,0.2,0.3,0.2l0.1,0.1c0.3,0.1,0.6,0.4,0.9,0.8s0.5,0.7,0.7,1.1l0.2,0.5c0.2,0.5,0.5,1,0.9,1.3 c0.4,0.3,0.9,0.5,1.4,0.6c0.5,0.1,1,0.1,1.4,0.1c0.5,0,0.9,0,1.2-0.1l0.5-0.1c0,0.5,0,1.1,0,1.9c0,0.7,0,1.1,0,1.1 c0,0.2-0.1,0.5-0.3,0.6c-0.2,0.2-0.5,0.2-0.8,0.1c-3.2-1.1-5.8-3-7.9-5.8S4,23.8,4,20.3c0-2.9,0.7-5.6,2.1-8S9.5,7.8,12,6.4 s5.1-2.1,8-2.1s5.6,0.7,8,2.1s4.4,3.4,5.8,5.8S36,17.4,36,20.3L36,20.3z" />
-        </symbol>
-        <symbol id="i-mail" viewBox="0 0 40 40">
-            <path
-                d="M37.5,12.6l-17.5,11.9L2.5,12.6c-.2-.1-.3-.2-.5-.2v-2.7c0-.8.6-1.4,1.4-1.4h33.1c.8,0,1.4.6,1.4,1.4v2.7c-.2,0-.4,0-.5.2ZM19.5,26.3c.2.1.3.2.5.2s.4,0,.5-.2l17.5-11.9v16.9c0,.8-.6,1.4-1.4,1.4H3.4c-.8,0-1.4-.6-1.4-1.4V14.4l17.5,11.9Z" />
-        </symbol>
-        <symbol id="i-youtube" viewBox="0 0 40 40">
-            <path fill-rule="evenodd"
-                d="M8,9 H32 A6,6 0 0 1 38,15 V25 A6,6 0 0 1 32,31 H8 A6,6 0 0 1 2,25 V15 A6,6 0 0 1 8,9 Z M16,14.5 L26,20 L16,25.5 Z" />
-        </symbol>
-    </svg>
+<!-- SVG icon sprite (reused with <use href="#icon-name">). Paths are the original ones. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-right" viewBox="0 0 40 40">
+        <path
+                d="M34.1,19.9c0,0.3-0.1,0.3-0.1,0.4L21.3,33.1c-0.1,0.1-0.1,0.1-0.4,0.1c-0.3,0-0.3-0.1-0.4-0.1L19,31.6 c-0.1-0.1-0.1-0.1-0.1-0.4s0.1-0.3,0.1-0.4l9.2-9.2H5.8c-0.1,0-0.2,0-0.2,0c0,0,0,0,0,0c-0.1-0.1-0.1-0.2-0.1-0.4v-2.5 c0-0.2,0.1-0.4,0.1-0.5c0,0,0.1,0,0.2,0h22.4L19,9c-0.1-0.1-0.1-0.1-0.1-0.4c0-0.3,0.1-0.3,0.1-0.4l1.5-1.5c0.1-0.1,0.1-0.1,0.4-0.1 c0.3,0,0.3,0.1,0.4,0.1L34,19.5C34,19.6,34.1,19.6,34.1,19.9z"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 40 40">
+        <path
+                d="M19.8,34.2c-0.3,0-0.3-0.1-0.4-0.1L6.6,21.4c-0.1-0.1-0.1-0.1-0.1-0.4c0-0.3,0.1-0.3,0.1-0.4l1.5-1.5 C8.2,19.1,8.2,19,8.5,19s0.3,0.1,0.4,0.1l9.2,9.2V5.9c0-0.1,0-0.2,0-0.2c0,0,0,0,0,0c0.1-0.1,0.2-0.1,0.4-0.1H21 c0.2,0,0.4,0.1,0.5,0.1c0,0,0,0.1,0,0.2v22.4l9.2-9.2c0.1-0.1,0.1-0.1,0.4-0.1c0.3,0,0.3,0.1,0.4,0.1l1.5,1.5 c0.1,0.1,0.1,0.1,0.1,0.4c0,0.3-0.1,0.3-0.1,0.4L20.2,34.1C20.1,34.1,20.1,34.2,19.8,34.2z"/>
+    </symbol>
+    <symbol id="i-twitter" viewBox="0 0 40 40">
+        <path
+                d="M36.3,10.2c-1,1.3-2.1,2.5-3.4,3.5c0,0.2,0,0.4,0,1c0,1.7-0.2,3.6-0.9,5.3c-0.6,1.7-1.2,3.5-2.4,5.1 c-1.1,1.5-2.3,3.1-3.7,4.3c-1.4,1.2-3.3,2.3-5.3,3c-2.1,0.8-4.2,1.2-6.6,1.2c-3.6,0-7-1-10.2-3c0.4,0,1.1,0.1,1.5,0.1 c3.1,0,5.9-1,8.2-2.9c-1.4,0-2.7-0.4-3.8-1.3c-1.2-1-1.9-2-2.2-3.3c0.4,0.1,1,0.1,1.2,0.1c0.6,0,1.2-0.1,1.7-0.2 c-1.4-0.3-2.7-1.1-3.7-2.3s-1.4-2.6-1.4-4.2v-0.1c1,0.6,2,0.9,3,0.9c-1-0.6-1.5-1.3-2.2-2.4c-0.6-1-0.9-2.1-0.9-3.3s0.3-2.3,1-3.4 c1.5,2.1,3.6,3.6,6,4.9s4.9,2,7.6,2.1c-0.1-0.6-0.1-1.1-0.1-1.4c0-1.8,0.8-3.5,2-4.7c1.2-1.2,2.9-2,4.7-2c2,0,3.6,0.8,4.8,2.1 c1.4-0.3,2.9-0.9,4.2-1.5c-0.4,1.5-1.4,2.7-2.9,3.6C33.8,11.2,35.1,10.9,36.3,10.2L36.3,10.2z"/>
+    </symbol>
+    <symbol id="i-ph" viewBox="0 0 40 40">
+        <path
+                d="M23.6,5.1L23.6,5.1H9.2v29.7h5.9v-8.9h8.4c5.7,0,10.4-4.7,10.4-10.4S29.3,5.1,23.6,5.1L23.6,5.1z M23.6,20L23.6,20h-8.4 v-8.9h8.4c2.5,0,4.5,2,4.5,4.5S26,20,23.6,20z"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 40 40">
+        <path
+                d="M36,20.3c0,3.5-1,6.6-3.1,9.4c-2,2.8-4.7,4.7-7.9,5.8c-0.4,0.1-0.6,0-0.8-0.1c-0.2-0.2-0.3-0.4-0.3-0.6v-4.4 c0-1.3-0.4-2.3-1.1-3c0.8-0.1,1.5-0.2,2.1-0.4c0.6-0.2,1.3-0.4,2-0.8c0.7-0.4,1.2-0.8,1.7-1.4c0.5-0.5,0.8-1.3,1.1-2.2 s0.4-2,0.4-3.1c0-1.7-0.5-3.1-1.6-4.3c0.5-1.3,0.5-2.7-0.2-4.2c-0.4-0.1-1,0-1.7,0.2c-0.7,0.3-1.4,0.6-1.9,0.9L24,12.5 c-1.3-0.4-2.6-0.5-4-0.5s-2.7,0.2-4,0.5c-0.2-0.2-0.5-0.3-0.9-0.6c-0.4-0.2-0.9-0.5-1.7-0.8c-0.8-0.3-1.4-0.4-1.8-0.3 c-0.6,1.6-0.7,3-0.1,4.2c-1.1,1.2-1.6,2.6-1.6,4.3c0,1.2,0.1,2.2,0.4,3.1s0.6,1.6,1.1,2.2s1,1,1.7,1.4c0.7,0.4,1.3,0.6,2,0.8 c0.6,0.2,1.3,0.3,2.1,0.4c-0.6,0.5-0.9,1.2-1,2.1c-0.3,0.1-0.6,0.2-0.9,0.3c-0.3,0.1-0.7,0.1-1.2,0.1c-0.5,0-0.9-0.1-1.4-0.4 c-0.5-0.3-0.8-0.7-1.2-1.3c-0.3-0.4-0.6-0.8-1-1.1c-0.4-0.3-0.8-0.4-1-0.5L9,26.5c-0.3,0-0.5,0-0.6,0.1c-0.1,0.1-0.1,0.1-0.1,0.2 c0,0.1,0.1,0.2,0.2,0.3c0.1,0.1,0.2,0.2,0.3,0.2l0.1,0.1c0.3,0.1,0.6,0.4,0.9,0.8s0.5,0.7,0.7,1.1l0.2,0.5c0.2,0.5,0.5,1,0.9,1.3 c0.4,0.3,0.9,0.5,1.4,0.6c0.5,0.1,1,0.1,1.4,0.1c0.5,0,0.9,0,1.2-0.1l0.5-0.1c0,0.5,0,1.1,0,1.9c0,0.7,0,1.1,0,1.1 c0,0.2-0.1,0.5-0.3,0.6c-0.2,0.2-0.5,0.2-0.8,0.1c-3.2-1.1-5.8-3-7.9-5.8S4,23.8,4,20.3c0-2.9,0.7-5.6,2.1-8S9.5,7.8,12,6.4 s5.1-2.1,8-2.1s5.6,0.7,8,2.1s4.4,3.4,5.8,5.8S36,17.4,36,20.3L36,20.3z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 40 40">
+        <path
+                d="M37.5,12.6l-17.5,11.9L2.5,12.6c-.2-.1-.3-.2-.5-.2v-2.7c0-.8.6-1.4,1.4-1.4h33.1c.8,0,1.4.6,1.4,1.4v2.7c-.2,0-.4,0-.5.2ZM19.5,26.3c.2.1.3.2.5.2s.4,0,.5-.2l17.5-11.9v16.9c0,.8-.6,1.4-1.4,1.4H3.4c-.8,0-1.4-.6-1.4-1.4V14.4l17.5,11.9Z"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 40 40">
+        <path fill-rule="evenodd"
+              d="M8,9 H32 A6,6 0 0 1 38,15 V25 A6,6 0 0 1 32,31 H8 A6,6 0 0 1 2,25 V15 A6,6 0 0 1 8,9 Z M16,14.5 L26,20 L16,25.5 Z"/>
+    </symbol>
+</svg>
 
-    <main class="page">
+<main class="page">
 
-        <!-- ================= HERO =================
-       Hide with: set hero:false in script.js, or delete this <section>. -->
-        <section id="hero" class="hero">
-            <img class="logo" src="assets/vector/Logo.svg" alt="" onerror="this.style.display='none'">
-            <h1 class="title">MoOn<span class="accent">ThePage</span></h1>
-            <!-- <p class="text">Interdum varius vincit omnia dum spiro melior laoreet quis susurrus nunc massa etiam in ante
-                metus. Turpis bibendum neque egestas congue quisque.</p> -->
-            <!-- <ul class="buttons">
-                <li><a class="btn btn-accent" href="https://github.com/MoOnThePage"><span class="label">My
-                            GitHub</span><svg>
-                            <use href="#i-right" />
-                        </svg></a></li>
-                <li><a class="btn" href="#more"><span class="label">Discover more</span><svg>
-                            <use href="#i-down" />
-                        </svg></a></li>
-            </ul> -->
-        </section>
+    <!-- ================= HERO =================
+   Hide with: set hero:false in script.js, or delete this <section>. -->
+    <section id="hero" class="hero">
+        <img class="logo" src="assets/vector/Logo.svg" alt="MoOnThePage Logo">
+        <h1 class="title">MoOn<span class="accent">ThePage</span></h1>
+        <!-- <p class="text">Interdum varius vincit omnia dum spiro melior laoreet quis susurrus nunc massa etiam in ante
+            metus. Turpis bibendum neque egestas congue quisque.</p> -->
+        <!--                <ul class="buttons">-->
+        <!--                    <li><a class="btn btn-accent" href="https://github.com/MoOnThePage"><span class="label">My-->
+        <!--                                    GitHub</span>-->
+        <!--                        <svg>-->
+        <!--                            <use href="#i-right"/>-->
+        <!--                        </svg>-->
+        <!--                    </a></li>-->
+        <!--                    <li><a class="btn" href="#more"><span class="label">Discover more</span>-->
+        <!--                        <svg>-->
+        <!--                            <use href="#i-down"/>-->
+        <!--                        </svg>-->
+        <!--                    </a></li>-->
+        <!--                </ul>-->
+    </section>
 
-        <!-- ================= SECTION 1 (image left, text right) =================
-       Add class "reverse" to the <section> to swap sides. Hide with sec1:false in script.js. -->
-        <!-- <section id="more" class="box">
-            <div class="col col-img"><img src="assets/images/image03.png" alt=""
-                    onerror="this.parentNode.classList.add('missing')"></div>
-            <div class="col col-text">
-                <h2 class="heading">Section 1</h2>
-                <p class="text">This is an empty section here I am just keeping it for later edit</p>
-                <ul class="buttons">
-                    <li><a class="btn btn-accent" href="#"><span class="label">Adipiscing</span><svg>
-                                <use href="#i-right" />
-                            </svg></a></li>
-                </ul>
-            </div>
-        </section> -->
+    <!-- ================= SECTION 1 (image left, text right) =================
+   Add class "reverse" to the <section> to swap sides. Hide with sec1:false in script.js. -->
+    <!--    <section id="more" class="box">-->
+    <!--        <div class="col col-img"><img src="assets/images/BeatLoom_001_NBG.png" alt=""-->
+    <!--                                      onerror="this.parentNode.classList.add('missing')"></div>-->
+    <!--        <div class="col col-text">-->
+    <!--            <h2 class="heading">BeatLoom</h2>-->
+    <!--            <p class="text">This is an empty section here I am just keeping it for later edit</p>-->
+    <!--            <ul class="buttons">-->
+    <!--                <li><a class="btn btn-accent" href="#"><span class="label">Adipiscing</span>-->
+    <!--                    <svg>-->
+    <!--                        <use href="#i-right"/>-->
+    <!--                    </svg>-->
+    <!--                </a></li>-->
+    <!--            </ul>-->
+    <!--        </div>-->
+    <!--    </section>-->
 
-        <!-- ================= SECTION 2 (text left, image right) ================= -->
-        <!-- <section id="sec2" class="box reverse">
-            <div class="col col-img"><img src="assets/images/image11.png" alt=""
-                    onerror="this.parentNode.classList.add('missing')"></div>
-            <div class="col col-text">
-                <h2 class="heading">Section 2</h2>
-                <p class="text">This is an empty section here I am just keeping it for later edit</p>
-                <ul class="buttons">
-                    <li><a class="btn btn-accent" href="#"><span class="label">Aliquam ante</span><svg>
-                                <use href="#i-right" />
-                            </svg></a></li>
-                </ul>
-            </div>
-        </section> -->
-
-        <!-- ================= SECTIONS 3-5 (three columns with divider lines) ================= -->
-        <!-- <section id="trio" class="trio">
-            <div class="tcol">
-                <img class="small-img" src="assets/images/image05.png" alt="" onerror="this.style.display='none'">
-                <h2 class="heading h-sm">Section 3</h2>
-                <p class="text">This is an empty section here I am just keeping it for later edit</p>
-                <ul class="buttons">
-                    <li><a class="btn btn-accent" href="#"><span class="label">Interdum</span><svg>
-                                <use href="#i-right" />
-                            </svg></a></li>
-                </ul>
-            </div>
-            <div class="tcol">
-                <img class="small-img" src="assets/images/image06.png" alt="" onerror="this.style.display='none'">
-                <h2 class="heading h-sm">Section 4</h2>
-                <p class="text">This is an empty section here I am just keeping it for later edit</p>
-                <ul class="buttons">
-                    <li><a class="btn btn-accent" href="#"><span class="label">Veroeros</span><svg>
-                                <use href="#i-right" />
-                            </svg></a></li>
-                </ul>
-            </div>
-            <div class="tcol">
-                <img class="small-img" src="assets/images/image07.png" alt="" onerror="this.style.display='none'">
-                <h2 class="heading h-sm">Section 5</h2>
-                <p class="text">This is an empty section here I am just keeping it for later edit</p>
-                <ul class="buttons">
-                    <li><a class="btn btn-accent" href="#"><span class="label">Consequat</span><svg>
-                                <use href="#i-right" />
-                            </svg></a></li>
-                </ul>
-            </div>
-        </section> -->
-
-        <!-- ================= SECTION 6 (image left, text right) ================= -->
-        <!-- <section id="sec6" class="box">
-            <div class="col col-img"><img src="assets/images/image01.png" alt=""
-                    onerror="this.parentNode.classList.add('missing')"></div>
-            <div class="col col-text">
-                <h2 class="heading">Section 6</h2>
-                <p class="text">This is an empty section here I am just keeping it for later edit</p>
-                <ul class="buttons">
-                    <li><a class="btn btn-accent" href="#"><span class="label">Malesuada</span><svg>
-                                <use href="#i-right" />
-                            </svg></a></li>
-                </ul>
-            </div>
-        </section> -->
-
-        <!-- ================= YOUTUBE CALL TO ACTION ================= -->
-        <!-- <section id="youtube" class="hero">
-            <h2 class="heading">Take a Look At my YouTube Channel</h2>
-            <p class="text">You are so welcome to look at my YouTube Channel and Subscribe so you stay update to what is
-                new.</p>
+    <!-- ================= SECTION 2 (text left, image right) ================= -->
+    <!-- <section id="sec2" class="box reverse">
+        <div class="col col-img"><img src="assets/images/image11.png" alt=""
+                onerror="this.parentNode.classList.add('missing')"></div>
+        <div class="col col-text">
+            <h2 class="heading">Section 2</h2>
+            <p class="text">This is an empty section here I am just keeping it for later edit</p>
             <ul class="buttons">
-                <li><a class="btn btn-accent" href="https://www.youtube.com/@MoOnThePage"><span
-                            class="label">Subscribe</span><svg>
+                <li><a class="btn btn-accent" href="#"><span class="label">Aliquam ante</span><svg>
                             <use href="#i-right" />
                         </svg></a></li>
             </ul>
-        </section> -->
+        </div>
+    </section> -->
 
-        <!-- ================= SOCIAL ICONS =================
-       Replace each href="#" with your real link. -->
-        <ul id="social" class="icons">
-            <!-- <li><a href="#" aria-label="Twitter"><svg>
-                        <use href="#i-twitter" />
-                    </svg></a></li> -->
-            <!-- <li><a href="#" aria-label="Product Hunt"><svg>
-                        <use href="#i-ph" />
-                    </svg></a></li> -->
-            <li><a href="https://github.com/MoOnThePage" aria-label="GitHub" target="_blank"><svg>
-                        <use href="#i-github" />
-                    </svg></a></li>
-            <li><a href="https://www.youtube.com/@MoOnThePage" aria-label="YouTube" target="_blank"><svg>
-                        <use href="#i-youtube" />
-                    </svg></a></li>
-            <!-- <li><a href="mailto:user@domain.ext" aria-label="Email"><svg>
-                        <use href="#i-mail" />
-                    </svg></a></li> -->
-        </ul>
+    <!-- ================= SECTIONS 3-5 (three columns with divider lines) ================= -->
+    <!-- <section id="trio" class="trio">
+        <div class="tcol">
+            <img class="small-img" src="assets/images/image05.png" alt="" onerror="this.style.display='none'">
+            <h2 class="heading h-sm">Section 3</h2>
+            <p class="text">This is an empty section here I am just keeping it for later edit</p>
+            <ul class="buttons">
+                <li><a class="btn btn-accent" href="#"><span class="label">Interdum</span><svg>
+                            <use href="#i-right" />
+                        </svg></a></li>
+            </ul>
+        </div>
+        <div class="tcol">
+            <img class="small-img" src="assets/images/image06.png" alt="" onerror="this.style.display='none'">
+            <h2 class="heading h-sm">Section 4</h2>
+            <p class="text">This is an empty section here I am just keeping it for later edit</p>
+            <ul class="buttons">
+                <li><a class="btn btn-accent" href="#"><span class="label">Veroeros</span><svg>
+                            <use href="#i-right" />
+                        </svg></a></li>
+            </ul>
+        </div>
+        <div class="tcol">
+            <img class="small-img" src="assets/images/image07.png" alt="" onerror="this.style.display='none'">
+            <h2 class="heading h-sm">Section 5</h2>
+            <p class="text">This is an empty section here I am just keeping it for later edit</p>
+            <ul class="buttons">
+                <li><a class="btn btn-accent" href="#"><span class="label">Consequat</span><svg>
+                            <use href="#i-right" />
+                        </svg></a></li>
+            </ul>
+        </div>
+    </section> -->
 
-        <!-- ================= FOOTER ================= -->
-        <p id="footer" class="footer">
-            <a href="https://moonthepage.github.io/">MoOnThePage</a> ©
-            <span id="year">2026</span> by
-            <a href="https://github.com/MoOnThePage">Mohammad ALhamad</a> is licensed under <a
-                href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
-        </p>
+    <!-- ================= SECTION 6 (image left, text right) ================= -->
+<!--    <section id="sec6" class="box">-->
+<!--        <div class="col col-img"><img src="assets/images/BeatLoom_001_NBG.png" alt="BeatLoom visual"></div>-->
+<!--        <div class="col col-text">-->
+<!--            <h2 class="heading">BeatLoom</h2>-->
+<!--            <p class="text">-->
+<!--                BeatLoom is a simple drag-and-drop MP3 player built with the Kotlin creative-coding framework OPENRNDR.-->
+<!--                It plots parametric equations in real time and animates the visuals to the beat of your music.-->
+<!--            </p>-->
+<!--            <ul class="buttons">-->
+<!--                <li>-->
+<!--                    <a class="btn" style="margin-right: 15px;" href="#more"><span class="label">Download</span>-->
+<!--                        <svg>-->
+<!--                            <use href="#i-down"/>-->
+<!--                        </svg>-->
+<!--                    </a>-->
+<!--                    <a class="btn btn-accent" href="#"><span class="label">Learn more</span>-->
+<!--                        <svg>-->
+<!--                            <use href="#i-right"/>-->
+<!--                        </svg>-->
+<!--                    </a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--    </section>-->
 
-    </main>
+    <!-- ================= YOUTUBE CALL TO ACTION ================= -->
+    <!--    <section id="youtube" class="hero">-->
+    <!--        <h2 class="heading">Take a Look At my YouTube Channel</h2>-->
+    <!--        <p class="text">You are so welcome to look at my YouTube Channel and Subscribe so you stay update to what is-->
+    <!--            new.</p>-->
+    <!--        <ul class="buttons">-->
+    <!--            <li><a class="btn btn-accent" href="https://www.youtube.com/@MoOnThePage"><span-->
+    <!--                        class="label">Subscribe</span><svg>-->
+    <!--                        <use href="#i-right" />-->
+    <!--                    </svg></a></li>-->
+    <!--        </ul>-->
+    <!--    </section>-->
 
-    <script src="script.js"></script>
+    <!-- ================= SOCIAL ICONS =================
+   Replace each href="#" with your real link. -->
+    <ul id="social" class="icons">
+        <!-- <li><a href="#" aria-label="Twitter"><svg>
+                    <use href="#i-twitter" />
+                </svg></a></li> -->
+        <!-- <li><a href="#" aria-label="Product Hunt"><svg>
+                    <use href="#i-ph" />
+                </svg></a></li> -->
+        <li><a href="https://github.com/MoOnThePage" aria-label="GitHub" target="_blank">
+            <svg>
+                <use href="#i-github"/>
+            </svg>
+        </a></li>
+        <li><a href="https://www.youtube.com/@MoOnThePage" aria-label="YouTube" target="_blank">
+            <svg>
+                <use href="#i-youtube"/>
+            </svg>
+        </a></li>
+        <!-- <li><a href="mailto:user@domain.ext" aria-label="Email"><svg>
+                    <use href="#i-mail" />
+                </svg></a></li> -->
+    </ul>
+
+    <!-- ================= FOOTER ================= -->
+    <p id="footer" class="footer">
+        <a href="https://moonthepage.github.io/">MoOnThePage</a> ©
+        <span id="year">2026</span> by
+        <a href="https://github.com/MoOnThePage">Mohammad ALhamad</a> is licensed under <a
+            href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </p>
+
+</main>
+
+<script src="script.js"></script>
 </body>
 
 </html>
